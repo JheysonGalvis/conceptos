@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asistente Educativo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f8ff;
+      color: #333;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+    h1 {
+      text-align: center;
+      color: #0077cc;
+    }
+    .question {
+      margin: 20px 0;
+    }
+    label {
+      display: block;
+      margin: 8px 0;
+    }
+    input[type="text"], select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #0077cc;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:hover {
+      background-color: #005fa3;
+    }
+    .result {
+      font-weight: bold;
+      margin-top: 20px;
+      font-size: 1.2em;
+    }
+    .feedback {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>👋 ¡Hola! Soy tu asistente educativo.</h1>
+  <p>Hoy vamos a repasar conceptos básicos de matemáticas.</p>
+
+  <div class="question">
+    <label for="q1">¿Cuánto es 7 x 8?</label>
+    <input type="text" id="q1">
+  </div>
+
+  <div class="question">
+    <label for="q2">¿Qué es una fracción?</label>
+    <select id="q2">
+      <option value="">-- Selecciona una opción --</option>
+      <option value="a">a) parte de un todo</option>
+      <option value="b">b) número entero</option>
+      <option value="c">c) símbolo</option>
+    </select>
+  </div>
+
+  <button onclick="verificarRespuestas()">Enviar respuestas</button>
+
+  <div class="result" id="resultado"></div>
+  <div class="feedback" id="retroalimentacion"></div>
+
+  <script>
+    function verificarRespuestas() {
+      let score = 0;
+      const q1 = document.getElementById('q1').value.trim();
+      const q2 = document.getElementById('q2').value;
+
+      let feedback = '';
+
+      if (q1 === "56") {
+        feedback += "✅ Pregunta 1: ¡Correcto!<br>";
+        score++;
+      } else {
+        feedback += "❌ Pregunta 1: No es correcto. La respuesta correcta es 56.<br>";
+      }
+
+      if (q2 === "a") {
+        feedback += "✅ Pregunta 2: ¡Muy bien!<br>";
+        score++;
+      } else {
+        feedback += "❌ Pregunta 2: Incorrecto. La respuesta correcta es (a).<br>";
+      }
+
+      let mensajeFinal = `Obtuviste ${score} de 2 respuestas correctas.<br>`;
+
+      if (score === 2) {
+        mensajeFinal += "🎉 ¡Excelente trabajo!";
+      } else if (score === 1) {
+        mensajeFinal += "👍 Bien, pero puedes mejorar.";
+      } else {
+        mensajeFinal += "📚 Sigue estudiando, ¡tú puedes!";
+      }
+
+      document.getElementById('resultado').innerHTML = mensajeFinal;
+      document.getElementById('retroalimentacion').innerHTML = feedback;
+    }
+  </script>
+</body>
+</html>
